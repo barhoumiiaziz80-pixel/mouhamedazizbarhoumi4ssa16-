@@ -38,4 +38,5 @@ public class Employe {
     @ManyToOne
     @ToString.Exclude
     Agence agence;
+
 }

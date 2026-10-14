@@ -1,9 +1,6 @@
 package tn.esprit.nomprenomclasse3.Domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,7 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import lombok.experimental.FieldDefaults;
-
+import java.util.Set;
 @Entity
 @Getter
 @Setter
@@ -27,4 +24,6 @@ public class Equipement {
     long idEquipement;
 
     String libelle;
+    @ManyToMany (mappedBy = "equipements")
+    Set<Vehicule> vehicules;
 }

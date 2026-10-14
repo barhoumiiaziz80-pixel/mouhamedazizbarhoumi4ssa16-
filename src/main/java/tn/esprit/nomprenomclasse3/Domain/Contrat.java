@@ -1,11 +1,7 @@
 package tn.esprit.nomprenomclasse3.Domain;
+import java.util.Set;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -40,11 +36,10 @@ public class Contrat {
     @ToString.Exclude
     Client client;
 
-    @ManyToOne
+    @OneToOne (mappedBy =  "Contrat")
     @ToString.Exclude
     Reservation reservation;
 
-    @OneToMany(mappedBy = "contrat")
-    @ToString.Exclude
-    List<Paiement> paiements;
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL)
+    Set<Paiement> paiements;
 }
