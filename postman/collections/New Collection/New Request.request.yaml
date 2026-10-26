@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:8081/vehicule/add
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"immatriculation\": \"12L567\",\r
+
+    \  \"marque\": \"BMW\",\r
+
+    \  \"modele\": \"serie 3\",\r
+
+    \  \"categorie\": \"ECONOMIQUE\",\r
+
+    \  \"statut\": \"DISPONIBLE\",\r
+
+    \  \"tarifJournalier\": 1000\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: ""
+    language: text/javascript
+order: 1792673847204

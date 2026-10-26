@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import java.util.Set;
-import javax.annotation.processing.Generated;
+
 import java.math.BigDecimal;
 @Entity
 @Getter

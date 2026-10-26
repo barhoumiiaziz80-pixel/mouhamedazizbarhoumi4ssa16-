@@ -13,8 +13,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import lombok.experimental.FieldDefaults;
+
 import java.util.Set;
-import java.util.List;
 
 @Entity
 @Getter
@@ -35,8 +35,6 @@ public class Agence {
     String telephone;
 
     @OneToMany(mappedBy = "agence")
-    Set<Employe> employes ;
-
-
-
+    @ToString.Exclude
+    Set<Employe> employes;
 }

@@ -1,5 +1,4 @@
 package tn.esprit.nomprenomclasse3.Domain;
-import java.util.Set;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -13,7 +12,7 @@ import lombok.experimental.FieldDefaults;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.List;
+import java.util.Set;
 
 @Entity
 @Getter
@@ -36,10 +35,11 @@ public class Contrat {
     @ToString.Exclude
     Client client;
 
-    @OneToOne (mappedBy =  "Contrat")
+    @ManyToOne
     @ToString.Exclude
     Reservation reservation;
 
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL)
+    @ToString.Exclude
     Set<Paiement> paiements;
 }
