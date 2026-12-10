@@ -215,12 +215,16 @@ captures/
 ├── 04-Keywords/           (K01 → K10)
 ├── 05-JPQL/               (J01 → J08)
 ├── 06-SQL-Logs/           (SQL sans / avec JOIN FETCH)
-└── 07-Git/                (git status avant commit, preuve du commit local, sortie réelle du push refusé)
+└── 07-Git/                (git status avant commit, preuve du commit local, sortie réelle du push réussi)
 ```
 
 Chaque capture Swagger montre l'endpoint, les paramètres ou le Request Body, le code HTTP et le Response Body produits par l'application réelle.
 
 ### Statut Git réel
 
-- Commit local créé : `68d423c` — message exact `Atelier Vehicule_DTO_Validator_Keywords` (fichier `captures/07-Git/02_git_commit.png`).
-- Push vers `origin` : **refusé par GitHub** — `remote: Repository not found. fatal: repository 'https://github.com/amenilt/Architecture-des-SI__4SSA16.git/' not found` (fichier `captures/07-Git/03_git_push.png`). Le compte authentifié (credential manager) n'a pas accès à ce dépôt distant ; `git ls-remote` échoue de la même façon. Aucun force push n'a été tenté et le remote n'a pas été modifié. Le commit existe uniquement en local tant qu'un accès au dépôt n'est pas fourni.
+- Dépôt : `https://github.com/barhoumiiaziz80-pixel/mouhamedazizbarhoumi4ssa16-.git` (remote `origin`), ancien remote conservé sous `original-ameni`.
+- Branche cible : `atelier-9`. Branche de sauvegarde locale : `backup-atelier-vehicule-20261210`.
+- Historique distant (`atelier 2`, commits `ae34fec`/`3fbe012`) intégré par un commit de fusion `e2e466e` (stratégie `ours`, arbre final = livrable de l'atelier, aucun commit écrasé).
+- Commit de l'atelier : `68d423c` et `1959fec`, message exact `Atelier Vehicule_DTO_Validator_Keywords`.
+- Push : **réussi** — `3fbe012..e2e466e atelier-9 -> atelier-9`, sans aucune option force (fichier `captures/07-Git/03_git_push.png`).
+- Le commit final et l'arborescence (dont `ATELIER_VEHICULE.md` et les 41 captures) sont visibles sur https://github.com/barhoumiiaziz80-pixel/mouhamedazizbarhoumi4ssa16-/tree/atelier-9.
