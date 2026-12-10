@@ -220,6 +220,8 @@ captures/
 
 Chaque capture Swagger montre l'endpoint, les paramètres ou le Request Body, le code HTTP et le Response Body produits par l'application réelle.
 
+Le rapport PDF de rendu, regroupant les 33 captures Swagger avec leurs titres et codes HTTP, est fourni à la racine du dépôt : `Rapport_Atelier_Vehicule_Swagger.pdf`.
+
 ### Statut Git réel
 
 - Dépôt : `https://github.com/barhoumiiaziz80-pixel/mouhamedazizbarhoumi4ssa16-.git` (remote `origin`), ancien remote conservé sous `original-ameni`.
