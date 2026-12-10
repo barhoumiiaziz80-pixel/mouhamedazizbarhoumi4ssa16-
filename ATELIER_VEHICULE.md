@@ -215,7 +215,12 @@ captures/
 ├── 04-Keywords/           (K01 → K10)
 ├── 05-JPQL/               (J01 → J08)
 ├── 06-SQL-Logs/           (SQL sans / avec JOIN FETCH)
-└── 07-Git/                (git status, commit, push)
+└── 07-Git/                (git status avant commit, preuve du commit local, sortie réelle du push refusé)
 ```
 
 Chaque capture Swagger montre l'endpoint, les paramètres ou le Request Body, le code HTTP et le Response Body produits par l'application réelle.
+
+### Statut Git réel
+
+- Commit local créé : `68d423c` — message exact `Atelier Vehicule_DTO_Validator_Keywords` (fichier `captures/07-Git/02_git_commit.png`).
+- Push vers `origin` : **refusé par GitHub** — `remote: Repository not found. fatal: repository 'https://github.com/amenilt/Architecture-des-SI__4SSA16.git/' not found` (fichier `captures/07-Git/03_git_push.png`). Le compte authentifié (credential manager) n'a pas accès à ce dépôt distant ; `git ls-remote` échoue de la même façon. Aucun force push n'a été tenté et le remote n'a pas été modifié. Le commit existe uniquement en local tant qu'un accès au dépôt n'est pas fourni.
