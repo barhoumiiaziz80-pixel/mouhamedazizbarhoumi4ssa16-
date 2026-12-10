@@ -1,5 +1,6 @@
 package tn.esprit.nomprenomclasse3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -7,7 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -18,7 +19,6 @@ import lombok.ToString;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
-import java.util.List;
 
 @Entity
 @Getter
@@ -47,7 +47,9 @@ public class Reservation {
     @ToString.Exclude
     Client client;
 
-    @OneToMany(mappedBy = "reservation")
+    // Côté inverse du OneToOne : la clé étrangère est dans la table contrat
+    @OneToOne(mappedBy = "reservation")
+    @JsonIgnore
     @ToString.Exclude
-    List<Contrat> contrats;
+    Contrat contrat;
 }

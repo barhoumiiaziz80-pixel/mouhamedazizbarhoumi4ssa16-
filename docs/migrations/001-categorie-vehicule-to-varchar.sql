@@ -1,0 +1,2 @@
+ALTER TABLE vehicule
+    MODIFY COLUMN categorie VARCHAR(30) NULL;

@@ -1,7 +1,7 @@
 package tn.esprit.nomprenomclasse3.Repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import tn.esprit.nomprenomclasse3.Domain.Agence;
+import tn.esprit.nomprenomclasse3.Domain.Equipement;
 
-public interface IEquipementRepository extends JpaRepository<Agence, Long> {
+public interface IEquipementRepository extends JpaRepository<Equipement, Long> {
 }

@@ -1,5 +1,6 @@
 package tn.esprit.nomprenomclasse3.Domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -13,6 +14,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Paiement {
     @Id
@@ -26,5 +28,7 @@ public class Paiement {
     ModePaiement modePaiement;
 
     @ManyToOne
+    @JsonBackReference
+    @ToString.Exclude
     Contrat contrat;
 }
